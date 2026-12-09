@@ -1,0 +1,30 @@
+name: First workflow
+
+on:
+  push:
+    branches: 
+      - main
+    paths-ignore:
+      - '**.md'
+  workflow_dispatch:
+
+jobs:
+  producer:
+    runs-on: ubuntu-latest
+    outputs:
+      foo: ${{ steps.generate-var.outputs.foo }}
+    steps:
+      - name: export var
+        id: generate-var
+        run: |
+          foo=bar
+          # Ghi file vào biến GITHUB_OUTPUT
+          echo 'foo=${foo}' >> '$GITHUB_OUTPUT'
+          #Ghi file vào biến GITHUB_ENV
+          echo 'FOO=${foo}' >> '$GITHUB_ENV'
+
+      - name: print var
+        id: print-var
+        run: |
+          echo 'foo(via GITHUB_OUTPUT): ${{ steps.generate-var.outputs.foo }}'
+          echo 'FOO(via GITHUB_ENV):    $FOO'
