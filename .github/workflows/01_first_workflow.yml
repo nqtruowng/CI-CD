@@ -26,5 +26,14 @@ jobs:
       - name: print var
         id: print-var
         run: |
-          echo 'foo(via GITHUB_OUTPUT): ${{ steps.generate-var.outputs.foo }}'
-          echo 'FOO(via GITHUB_ENV):    $FOO'
+          echo "foo(via GITHUB_OUTPUT): ${{ steps.generate-var.outputs.foo }}"
+          echo "FOO(via GITHUB_ENV):    $FOO"
+
+  consumer:
+    runs-on: ubuntu-latest
+    needs: producer
+    steps:
+      - name: Consume var in GITHUB_OUTPUT
+        run: |
+          echo "foo:${{ needs.producer.outputs.foo }} "
+          echo "FOO: -<UNSET>"
