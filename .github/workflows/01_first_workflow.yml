@@ -19,9 +19,9 @@ jobs:
         run: |
           foo=bar
           # Ghi file vào biến GITHUB_OUTPUT
-          echo 'foo=${foo}' >> '$GITHUB_OUTPUT'
+          echo 'foo=${foo}' >> "$GITHUB_OUTPUT"
           #Ghi file vào biến GITHUB_ENV
-          echo 'FOO=${foo}' >> '$GITHUB_ENV'
+          echo 'FOO=${foo}' >> "$GITHUB_ENV"
 
       - name: print var
         id: print-var
