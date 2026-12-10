@@ -2,12 +2,13 @@ name: Artifact
 
 on:
   push:
-    branches: 
+    branches:
       - main
+
 
 jobs:
   producer_artifact:
-    runs-on: ubuntu-lastest
+    runs-on: self-hosted
     steps:
     - name: create_artifact
       run: |
@@ -21,7 +22,7 @@ jobs:
         path: artifact.txt
 
   consumer_artifact:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: producer_artifact
     steps:
       - name: download artifact

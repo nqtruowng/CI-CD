@@ -2,15 +2,12 @@ name: First workflow
 
 on:
   push:
-    branches: 
+    branches:
       - main
-    paths-ignore:
-      - '**.md'
-  workflow_dispatch:
 
 jobs:
   producer:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     outputs:
       foo: ${{ steps.generate-var.outputs.foo }}
     steps:
@@ -30,7 +27,7 @@ jobs:
           echo "FOO(via GITHUB_ENV):    $FOO"
 
   consumer:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     needs: producer
     steps:
       - name: Consume var in GITHUB_OUTPUT
