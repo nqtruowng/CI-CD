@@ -12,7 +12,7 @@ jobs:
     steps:
       - name: restore cache
         id: demo-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: demo-cache
           key: demo-cache-v1
@@ -25,8 +25,8 @@ jobs:
           date > demo-cache/timestamp.txt
 
       - name: save cache
-        if: steps.demo-cache.outputs.cache-hit != ' true'
-        uses: actions/cache@v4
+        if: steps.demo-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
         with:
           path: demo-cache
           key: demo-cache-v1
@@ -34,6 +34,6 @@ jobs:
       - name: Verify cache status
         run: |
           echo "cache-hit? -> ${{ steps.demo-cache.outputs.cache-hit }}"
-          echo demo-cache/timestamp.txt
+          cat demo-cache/timestamp.txt
 
         
