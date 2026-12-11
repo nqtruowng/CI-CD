@@ -1,7 +1,9 @@
 name: Third Party Auth
 
 on:
-  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   auth_with_identity_provider:
