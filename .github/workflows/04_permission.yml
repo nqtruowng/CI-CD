@@ -1,0 +1,16 @@
+name: Third Party Auth
+
+on:
+  workflow_dispatch:
+
+jobs:
+  auth_with_identity_provider:
+    runs-on: self-hosted
+    permissions:
+      id-token: write
+    steps:
+      - name: "Configure AWS Credentials"
+        uses: aws-actions/configure-aws-credentials@v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::622422244182:role/GitHubActionsRole
+          aws-region: ap-southeast-1
